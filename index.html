@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kafé Haga — Live Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">Kafé Haga</span>
+        <span class="brand-sub">Göteborg</span>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Today's Revenue</span>
+        <span class="stat-value" id="todayRevenue">0 kr</span>
+        <span class="stat-delta" id="revenueDelta">+0% vs. last week</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Orders Today</span>
+        <span class="stat-value" id="orderCount">0</span>
+        <span class="stat-delta" id="orderDelta">+0 vs. yesterday</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg. Order Value</span>
+        <span class="stat-value" id="avgOrder">0 kr</span>
+      </div>
+      <div class="stat-card highlight">
+        <span class="stat-label">Most Popular</span>
+        <span class="stat-value" id="topItem">—</span>
+      </div>
+    </section>
+
+    <section class="main-row">
+      <div class="panel chart-panel">
+        <h2>Sales Today (Hourly)</h2>
+        <canvas id="hourlyChart"></canvas>
+      </div>
+      <div class="panel chart-panel">
+        <h2>Top Sellers</h2>
+        <canvas id="topItemsChart"></canvas>
+      </div>
+    </section>
+
+    <section class="ticker-row">
+      <div class="panel ticker-panel">
+        <h2>Live Orders</h2>
+        <ul class="ticker" id="orderTicker"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
