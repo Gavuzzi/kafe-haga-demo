@@ -1,6 +1,36 @@
 let orders = generateOrderHistory();
 let hourlyChart, topItemsChart;
 
+const THEME_COLORS = {
+  dark: { text: "#b8a896", grid: "#3a2a1f", line: "#d98a4b", fill: "rgba(217,138,75,0.15)", bar: "#e8b07a" },
+  light: { text: "#8a7a68", grid: "#e8ddd0", line: "#b8703a", fill: "rgba(184,112,58,0.12)", bar: "#c9824a" },
+};
+
+function getTheme() {
+  return document.documentElement.getAttribute("data-theme") || "dark";
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeToggle").textContent = theme === "light" ? "☀️" : "🌙";
+  localStorage.setItem("cafe-dashboard-theme", theme);
+  if (hourlyChart && topItemsChart) {
+    hourlyChart.destroy();
+    topItemsChart.destroy();
+    hourlyChart = null;
+    topItemsChart = null;
+    renderCharts();
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("cafe-dashboard-theme") || "dark";
+  applyTheme(saved);
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    applyTheme(getTheme() === "light" ? "dark" : "light");
+  });
+}
+
 function fmtKr(n) {
   return Math.round(n).toLocaleString("sv-SE") + " kr";
 }
@@ -62,8 +92,9 @@ function renderCharts() {
   const ctxHourly = document.getElementById("hourlyChart");
   const ctxTop = document.getElementById("topItemsChart");
 
-  const chartTextColor = "#b8a896";
-  const gridColor = "#3a2a1f";
+  const colors = THEME_COLORS[getTheme()];
+  const chartTextColor = colors.text;
+  const gridColor = colors.grid;
 
   if (!hourlyChart) {
     hourlyChart = new Chart(ctxHourly, {
@@ -73,8 +104,8 @@ function renderCharts() {
         datasets: [{
           label: "Revenue (kr)",
           data: hourly.values,
-          borderColor: "#d98a4b",
-          backgroundColor: "rgba(217,138,75,0.15)",
+          borderColor: colors.line,
+          backgroundColor: colors.fill,
           fill: true,
           tension: 0.35,
           pointRadius: 3,
@@ -104,7 +135,7 @@ function renderCharts() {
         datasets: [{
           label: "Orders",
           data: topItems.map((t) => t[1]),
-          backgroundColor: "#e8b07a",
+          backgroundColor: colors.bar,
           borderRadius: 6,
         }],
       },
@@ -141,6 +172,7 @@ function simulateLiveOrder() {
   renderAll();
 }
 
+initTheme();
 tickClock();
 renderAll();
 setInterval(tickClock, 1000);
