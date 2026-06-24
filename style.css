@@ -103,6 +103,7 @@ html[data-theme="light"] .stat-card {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  min-width: 0;
 }
 
 .stat-card {
@@ -113,6 +114,7 @@ html[data-theme="light"] .stat-card {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .stat-card.highlight {
@@ -131,6 +133,8 @@ html[data-theme="light"] .stat-card {
   font-family: 'Fraunces', serif;
   font-size: 2.6rem;
   font-weight: 700;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .stat-delta {
@@ -144,6 +148,7 @@ html[data-theme="light"] .stat-card {
   gap: 20px;
   flex: 1;
   min-height: 0;
+  min-width: 0;
 }
 
 .panel {
@@ -154,6 +159,8 @@ html[data-theme="light"] .stat-card {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .panel h2 {
@@ -168,6 +175,10 @@ html[data-theme="light"] .stat-card {
 .chart-panel canvas {
   flex: 1;
   max-height: 100%;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  display: block;
 }
 
 .ticker-row {
@@ -213,4 +224,92 @@ html[data-theme="light"] .stat-card {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .dashboard {
+    height: auto;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding: 18px 16px;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .panel {
+    padding: 16px 18px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+  }
+
+  .brand-sub {
+    font-size: 0.8rem;
+  }
+
+  .clock {
+    font-size: 1.2rem;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 12px 14px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .main-row {
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+  }
+
+  .chart-panel canvas {
+    min-height: 260px;
+  }
+
+  .ticker-row {
+    height: auto;
+  }
+
+  .ticker-panel {
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
 }
